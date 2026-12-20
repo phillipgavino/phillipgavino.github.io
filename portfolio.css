@@ -59,3 +59,11 @@ footer a:first-child {margin-left:auto}
 .mast a:focus-visible {outline:2px solid white;outline-offset:3px}
 .drawing {background-color:#f4f7fb;border-radius:12px}
 .main-container :is(h1,h2,h3,h4,h5) {color:var(--ink)}
+@media(max-width:400px){
+ .mast,.actions,.heading {gap:10px}
+ .mast,.heading {font-size:13px}
+ .heading h2 {font-size:22px}
+ .contact .arrow {display:none}
+ .actions .primary {padding:13px 16px}
+ .hero,.grid {grid-template-columns:minmax(0,1fr)}
+}
