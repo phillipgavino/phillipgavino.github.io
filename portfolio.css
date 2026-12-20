@@ -67,3 +67,14 @@ footer a:first-child {margin-left:auto}
  .actions .primary {padding:13px 16px}
  .hero,.grid {grid-template-columns:minmax(0,1fr)}
 }
+/* Keep both tall project photos fully visible in the desktop grid. */
+.project:is([href="sp.html"], [href="gdm.html"]) img {
+  object-fit: contain;
+  background: #f4f7fb;
+}
+@media (max-width: 850px) {
+  .project:is([href="sp.html"], [href="gdm.html"]) img {
+    aspect-ratio: auto;
+    max-height: 540px;
+  }
+}
