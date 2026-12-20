@@ -73,8 +73,12 @@ footer a:first-child {margin-left:auto}
   background: #f4f7fb;
 }
 @media (max-width: 850px) {
+  .project[href="sp.html"] img {aspect-ratio:719 / 960}
+  .project[href="gdm.html"] img {aspect-ratio:712 / 698}
   .project:is([href="sp.html"], [href="gdm.html"]) img {
-    aspect-ratio: auto;
     max-height: 540px;
   }
 }
+.overview img {height:auto}
+.drawing img {aspect-ratio:800 / 544}
+.drawing {width:100%;box-sizing:border-box}

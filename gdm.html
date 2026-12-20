@@ -10,21 +10,7 @@
 
 	<title>Reverse Engineered Massage Gun</title>
 
-	<script src="site_libs/header-attrs-2.14/header-attrs.js"></script>
-	<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 	<link href="site_libs/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
-	<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
-	<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
-	<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
-
-	<!-- Google Font -->
-	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600&display=swap" rel="stylesheet">
-
-	<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
-	<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
-	<link href="site_libs/font-awesome-5.1.0/css/all.css" rel="stylesheet" />
-	<link href="site_libs/font-awesome-5.1.0/css/v4-shims.css" rel="stylesheet" />
-
 
 	<style>
 		body {
@@ -87,10 +73,8 @@
 
 	<link rel="stylesheet" href="styles.css">
 
-
 <link rel="stylesheet" href="portfolio.css">
 </head>
-
 
 <body>
 
@@ -109,32 +93,32 @@
 		<!-- Gallery -->
 		<div class="photo-gallery">
 			<figure style="max-width:50%; margin:auto;">
-				<img src="reverse_engineer/massage_gun.jpg" alt="massage_gun" style="width:100%;">
+				<img width="712" height="698" fetchpriority="high" decoding="async" src="reverse_engineer/massage_gun.jpg" alt="massage_gun" style="width:100%;">
 				<figcaption>Massage Gun</figcaption>
 			</figure>
 
 			<figure style="max-width:90%; margin:auto;">
-				<img src="reverse_engineer/final_concept.jpg" alt="final_concept" style="width:100%;">
+				<img width="1115" height="725" loading="lazy" decoding="async" src="reverse_engineer/final_concept.jpg" alt="final_concept" style="width:100%;">
 				<figcaption>Final Concept</figcaption>
 			</figure>
 
 			<figure>
-				<img src="reverse_engineer/function_structure.jpg" alt="function_structure">
+				<img width="960" height="620" loading="lazy" decoding="async" src="reverse_engineer/function_structure.jpg" alt="function_structure">
 				<figcaption>Function Structure</figcaption>
 			</figure>
 
 			<figure style="max-width:85%; margin:auto;">
-				<img src="reverse_engineer/hoq.jpg" alt="house_of_quality">
+				<img width="827" height="639" loading="lazy" decoding="async" src="reverse_engineer/hoq.jpg" alt="house_of_quality">
 				<figcaption>House of Quality</figcaption>
 			</figure>
 
 			<figure>
-				<img src="reverse_engineer/low_res_prot.jpg" alt="low_res_prototype">
+				<img width="1056" height="653" loading="lazy" decoding="async" src="reverse_engineer/low_res_prot.jpg" alt="low_res_prototype">
 				<figcaption>Low Resolution Prototype</figcaption>
 			</figure>
 
 			<figure>
-				<img src="reverse_engineer/bond_graph.jpg" alt="bond_graph">
+				<img width="802" height="375" loading="lazy" decoding="async" src="reverse_engineer/bond_graph.jpg" alt="bond_graph">
 				<figcaption>Bond Graph</figcaption>
 			</figure>
 		</div>
@@ -150,43 +134,6 @@
 		</div>
 
 	</div><!-- main container -->
-
-	<script>
-		// Highlight.js init
-		if (window.hljs) {
-			hljs.configure({ languages: [] });
-			hljs.initHighlightingOnLoad();
-			if (document.readyState && document.readyState === "complete") {
-				window.setTimeout(function () { hljs.initHighlighting(); }, 0);
-			}
-		}
-
-		// Bootstrap tables
-		function bootstrapStylePandocTables() {
-			$('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
-		}
-		$(document).ready(function () {
-			bootstrapStylePandocTables();
-		});
-
-		// Tabsets
-		$(document).ready(function () {
-			window.buildTabsets("TOC");
-		});
-		$(document).ready(function () {
-			$('.tabset-dropdown > .nav-tabs > li').click(function () {
-				$(this).parent().toggleClass('nav-tabs-open');
-			});
-		});
-
-		// Load MathJax
-		(function () {
-			var script = document.createElement("script");
-			script.type = "text/javascript";
-			script.src = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
-			document.getElementsByTagName("head")[0].appendChild(script);
-		})();
-	</script>
 
 </body>
 

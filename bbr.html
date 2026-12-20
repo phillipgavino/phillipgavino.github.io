@@ -10,20 +10,7 @@
 
     <title>Block Placement Robot</title>
 
-    <script src="site_libs/header-attrs-2.14/header-attrs.js"></script>
-    <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
     <link href="site_libs/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
-    <script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
-    <script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
-    <script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
-
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600&display=swap" rel="stylesheet">
-
-    <link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
-    <script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
-    <link href="site_libs/font-awesome-5.1.0/css/all.css" rel="stylesheet" />
-    <link href="site_libs/font-awesome-5.1.0/css/v4-shims.css" rel="stylesheet" />
 
     <style>
         body {
@@ -101,27 +88,27 @@
         <!-- Gallery -->
         <div class="photo-gallery">
             <figure>
-                <img src="block_robot/bbr_idea.png" alt="Project Idea">
+                <img width="573" height="663" fetchpriority="high" decoding="async" src="thumbs/bbr_idea-web.webp" alt="Project Idea">
                 <figcaption>Block Placement Robot Idea</figcaption>
             </figure>
 
             <figure>
-                <img src="block_robot/bbr_voxel.png" alt="BBR Voxle">
+                <img width="780" height="331" loading="lazy" decoding="async" src="block_robot/bbr_voxel.png" alt="BBR Voxle">
                 <figcaption>Block Placement Robot Voxelization</figcaption>
             </figure>
 
             <figure>
-                <img src="block_robot/bbr_mcts.png" alt="BBR MCTS">
+                <img width="780" height="587" loading="lazy" decoding="async" src="block_robot/bbr_mcts.png" alt="BBR MCTS">
                 <figcaption>Monte Carlo Tree Search Problem</figcaption>
             </figure>
 
             <figure>
-                <img src="block_robot/bbr_benchy.jpg" alt="BBR Benchy">
+                <img width="624" height="468" loading="lazy" decoding="async" src="block_robot/bbr_benchy.jpg" alt="BBR Benchy">
                 <figcaption>Demonstration Benchy</figcaption>
             </figure>
 
             <figure>
-                <video preload="metadata" playsinline controls>
+                <video poster="thumbs/BBR_Demo.webp" preload="none" width="480" height="270" playsinline controls>
                     <source src="block_robot/BBR_Demo - Made with Clipchamp.mp4" type="video/mp4">
                     Your browser does not support the video tag.
                 </video>
@@ -142,43 +129,6 @@
                     </div>
 
         </div><!-- main container -->
-
-        <script>
-            // Highlight.js init
-            if (window.hljs) {
-                hljs.configure({ languages: [] });
-                hljs.initHighlightingOnLoad();
-                if (document.readyState && document.readyState === "complete") {
-                    window.setTimeout(function () { hljs.initHighlighting(); }, 0);
-                }
-            }
-
-            // Bootstrap tables
-            function bootstrapStylePandocTables() {
-                $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
-            }
-            $(document).ready(function () {
-                bootstrapStylePandocTables();
-            });
-
-            // Tabsets
-            $(document).ready(function () {
-                window.buildTabsets("TOC");
-            });
-            $(document).ready(function () {
-                $('.tabset-dropdown > .nav-tabs > li').click(function () {
-                    $(this).parent().toggleClass('nav-tabs-open');
-                });
-            });
-
-            // Load MathJax
-            (function () {
-                var script = document.createElement("script");
-                script.type = "text/javascript";
-                script.src = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
-                document.getElementsByTagName("head")[0].appendChild(script);
-            })();
-        </script>
 
 </body>
 

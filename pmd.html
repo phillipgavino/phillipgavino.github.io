@@ -10,20 +10,7 @@
 
 	<title>Precision Tabletop Lathe</title>
 
-	<script src="site_libs/header-attrs-2.14/header-attrs.js"></script>
-	<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 	<link href="site_libs/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
-	<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
-	<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
-	<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
-
-	<!-- Google Font -->
-	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600&display=swap" rel="stylesheet">
-
-	<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
-	<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
-	<link href="site_libs/font-awesome-5.1.0/css/all.css" rel="stylesheet" />
-	<link href="site_libs/font-awesome-5.1.0/css/v4-shims.css" rel="stylesheet" />
 
 	<style>
 		body {
@@ -112,42 +99,42 @@
 		<!-- Gallery -->
 		<div class="photo-gallery">
 			<figure>
-				<img src="lathe/lathe.png" alt="table_top_lathe_prototype">
+				<img width="1440" height="833" fetchpriority="high" decoding="async" src="thumbs/lathe-web.webp" alt="table_top_lathe_prototype">
 				<figcaption>Tabletop Lathe</figcaption>
 			</figure>
 
 			<figure>
-				<img src="lathe/lathe_and_motor_cad.png" alt="lathe_motor_CAD">
+				<img width="1077" height="732" loading="lazy" decoding="async" src="thumbs/lathe_and_motor_cad-web.webp" alt="lathe_motor_CAD">
 				<figcaption>Lathe and Motor CAD</figcaption>
 			</figure>
 
 			<figure>
-				<img src="lathe/spindle.png" alt="lathe_spindle">
+				<img width="780" height="360" loading="lazy" decoding="async" src="thumbs/spindle-web.webp" alt="lathe_spindle">
 				<figcaption>Spindle</figcaption>
 			</figure>
 
 			<figure>
-				<img src="lathe/pulley_system.png" alt="lathe_pulley">
+				<img width="911" height="391" loading="lazy" decoding="async" src="thumbs/pulley_system-web.webp" alt="lathe_pulley">
 				<figcaption>Pulley System</figcaption>
 			</figure>
 
 			<figure>
-				<img src="lathe/tool_flexure_deflection.png" alt="FEA_tool_flexure">
+				<img width="1087" height="642" loading="lazy" decoding="async" src="lathe/tool_flexure_deflection.png" alt="FEA_tool_flexure">
 				<figcaption>Deflection FEA for the Tool Flexure</figcaption>
 			</figure>
 
 			<figure>
-				<img src="lathe/lathe_transient_response.png" alt="lathe_graph">
+				<img width="1536" height="850" loading="lazy" decoding="async" src="lathe/lathe_transient_response.png" alt="lathe_graph">
 				<figcaption>Transient Response of Lathe States</figcaption>
 			</figure>
 
 			<figure>
-				<img src="lathe/lathe_frequency_response.png" alt="lathe_graph">
+				<img width="1536" height="850" loading="lazy" decoding="async" src="lathe/lathe_frequency_response.png" alt="lathe_graph">
 				<figcaption>Frequency Response of Lathe</figcaption>
 			</figure>
 
 			<figure>
-				<video preload="metadata" playsinline controls>
+				<video poster="thumbs/lathe_running_vid.webp" preload="none" width="480" height="270" playsinline controls>
 					<source src="lathe/lathe_running_vid.mp4" type="video/mp4">
 					Your browser does not support the video tag.
 				</video>
@@ -165,43 +152,6 @@
 		</div>
 
 	</div><!-- main container -->
-
-	<script>
-		// Highlight.js init
-		if (window.hljs) {
-			hljs.configure({ languages: [] });
-			hljs.initHighlightingOnLoad();
-			if (document.readyState && document.readyState === "complete") {
-				window.setTimeout(function () { hljs.initHighlighting(); }, 0);
-			}
-		}
-
-		// Bootstrap tables
-		function bootstrapStylePandocTables() {
-			$('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
-		}
-		$(document).ready(function () {
-			bootstrapStylePandocTables();
-		});
-
-		// Tabsets
-		$(document).ready(function () {
-			window.buildTabsets("TOC");
-		});
-		$(document).ready(function () {
-			$('.tabset-dropdown > .nav-tabs > li').click(function () {
-				$(this).parent().toggleClass('nav-tabs-open');
-			});
-		});
-
-		// Load MathJax
-		(function () {
-			var script = document.createElement("script");
-			script.type = "text/javascript";
-			script.src = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
-			document.getElementsByTagName("head")[0].appendChild(script);
-		})();
-	</script>
 
 </body>
 
