@@ -74,6 +74,24 @@
 	<link rel="stylesheet" href="styles.css" type="text/css" />
 
 <link rel="stylesheet" href="portfolio.css">
+	<style>
+		#header h1.title {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 12px;
+			font-size: clamp(20px, 6vw, 52px);
+			margin: 30px auto 0;
+		}
+		#header img {
+			width: 44px;
+			height: 44px;
+			margin: 0;
+			border-radius: 8px;
+			box-shadow: none;
+			flex: none;
+		}
+	</style>
 </head>
 
 <body>
@@ -86,18 +104,17 @@
  <a href="index.html">Home</a><a href="portfolio.html">Projects</a><a href="events.html" aria-current="page">Events</a>
  <a class="contact" href="https://www.linkedin.com/in/phillip-gavino/">LinkedIn <i aria-hidden="true" class="arrow"></i></a>
 </nav>
-<div id="header">
-			<h1 class="title toc-ignore">2023 ASME IDETC-CIE</h1>
+		<div id="header">
+			<h1 class="title toc-ignore">
+				<img src="idetc/idetc_logo.png" width="44" height="44" alt="">
+				2023 ASME IDETC-CIE
+			</h1>
 		</div>
 
 		<!-- Gallery -->
 		<div class="photo-gallery">
 			<figure>
-				<img width="500" height="500" fetchpriority="high" decoding="async" src="idetc/idetc_logo.png" alt="idetc_logo" style="max-width:300px;">
-			</figure>
-
-			<figure>
-				<img width="1440" height="1080" loading="lazy" decoding="async" src="thumbs/award_acceptance-web.webp" alt="award_acceptance">
+				<img width="1440" height="1080" fetchpriority="high" decoding="async" src="thumbs/award_acceptance-web.webp" alt="award_acceptance">
 				<figcaption>Hackathon Award Acceptance</figcaption>
 			</figure>
 
