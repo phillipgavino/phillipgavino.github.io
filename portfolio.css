@@ -22,7 +22,7 @@ body.overview, body:has(.mast) {background:var(--paper);color:var(--ink);font:16
 .actions .primary {background:var(--ink);color:white;padding:14px 23px}
 .actions .primary:hover {background:var(--accent);color:white}
 .drawing {display:block;text-align:center;background:linear-gradient(#2149780d 1px,transparent 1px),linear-gradient(90deg,#2149780d 1px,transparent 1px);background-size:32px 32px;padding:14px 0;font-size:12px}
-.drawing img {display:block;width:95%;margin:0 auto 16px;clip-path:polygon(1% 68%,35% 38%,31% 34%,39% 27%,43% 29%,42% 22%,46% 18%,46% 11%,51% 6%,54% 9%,61% 4%,66% 6%,71% 15%,72% 21%,70% 27%,98% 49%,98% 53%,92% 58%,97% 64%,60% 100%,38% 100%)}
+.drawing img {display:block;width:95%;margin:0 auto 16px;clip-path:polygon(5.50% 64.89%,6.12% 64.15%,6.12% 63.60%,41.62% 33.64%,41.12% 31.25%,41.00% 28.12%,41.38% 26.10%,42.00% 25.00%,42.38% 22.79%,43.38% 20.96%,44.75% 19.85%,46.00% 18.93%,46.00% 11.40%,46.38% 10.66%,51.88% 6.07%,55.75% 9.56%,56.62% 8.27%,58.12% 6.99%,60.00% 5.15%,61.25% 4.60%,62.62% 4.60%,64.50% 5.33%,66.12% 6.62%,67.62% 8.46%,69.00% 10.85%,70.12% 13.60%,71.00% 16.91%,71.50% 20.40%,71.50% 23.16%,71.25% 25.18%,70.88% 26.65%,96.25% 48.35%,96.38% 49.08%,96.88% 49.45%,96.88% 51.65%,42.12% 98.16%,5.50% 67.10%)}
 .drawing b {margin-right:10px}
 .heading {justify-content:space-between;margin:46px 0 28px}
 .grid {display:grid;grid-template-columns:repeat(3,1fr);gap:44px 24px}
