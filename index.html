@@ -1,167 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<title>Phillip A. O. Gavino</title>
-
-	<!-- Bootstrap + Fonts -->
-	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600&display=swap" rel="stylesheet">
-	<link href="site_libs/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
-	<link href="site_libs/font-awesome-5.1.0/css/all.css" rel="stylesheet" />
-
-	<!-- Three.js Importmap -->
-	<script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-      }
-    }
-  </script>
-
-	<style>
-		body,
-		html {
-			margin: 0;
-			height: 100%;
-			font-family: 'Roboto', sans-serif;
-			overflow-x: hidden;
-			/* block horizontal scroll */
-			overflow-y: auto;
-			/* allow vertical scroll */
-		}
-
-
-		/* Push content below navbar */
-		#overlay {
-			margin-top: 70px;
-			/* prevents navbar overlap */
-		}
-
-		/* Canvas container */
-		#canvas-container {
-			position: fixed;
-			top: 0;
-			left: 0;
-			width: 100%;
-			height: 100%;
-			z-index: -1;
-		}
-
-		#overlay {
-			position: relative;
-			text-align: center;
-			background: rgba(255, 255, 255, 0.7);
-			padding: 2rem;
-			border-radius: 16px;
-			box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-			max-width: 700px;
-			margin-left: auto;
-			margin-right: auto;
-			backdrop-filter: blur(10px);
-		}
-
-		#overlay img {
-			border-radius: 50%;
-			width: 200px;
-			margin-bottom: 1rem;
-		}
-
-		#overlay h1 {
-			font-size: 2.75rem;
-			font-weight: 700;
-			margin-bottom: 1rem;
-		}
-
-		#overlay p {
-			font-size: 1.5rem;
-			line-height: 1.6;
-			color: #333;
-		}
-
-		#overlay .btn-custom {
-			display: inline-block;
-			margin-top: 1.5rem;
-			padding: 0.6rem 1.4rem;
-			font-size: 1.5rem;
-			font-weight: 600;
-			color: white;
-			background: #555;
-			border-radius: 8px;
-			text-decoration: none;
-			transition: background 0.3s ease;
-		}
-
-		#overlay .btn-custom:hover {
-			background: #004a9f;
-		}
-	</style>
-
-	<link rel="stylesheet" href="styles.css">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mechanical Engineer | Phillip Gavino</title>
+<meta name="description" content="Phillip Gavino’s mechanical engineering portfolio. Explore robotics, machine design and control systems projects from UT Austin.">
+<link rel="stylesheet" href="portfolio.css">
 </head>
-
-
-<body>
-
-
-	<!-- Navbar -->
-	<div class="navbar navbar-default navbar-fixed-top" role="navigation">
-		<div class="container">
-			<div class="navbar-header">
-				<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar">
-					<span class="icon-bar"></span>
-					<span class="icon-bar"></span>
-					<span class="icon-bar"></span>
-				</button>
-				<a class="navbar-brand" href="index.html">Phillip Gavino</a>
-			</div>
-			<div id="navbar" class="navbar-collapse collapse">
-				<ul class="nav navbar-nav">
-					<li><a href="index.html">Home</a></li>
-					<li><a href="portfolio.html">Portfolio</a></li>
-					<li><a href="events.html">Events</a></li>
-				</ul>
-				<ul class="nav navbar-nav navbar-right">
-					<li><a href="http://github.com/phillipgavino/"><i class="fa fa-github fa-lg"></i></a></li>
-					<li><a href="https://www.linkedin.com/in/phillip-gavino/"><i class="fa fa-linkedin fa-lg"></i></a>
-					</li>
-				</ul>
-			</div>
-		</div>
-	</div>
-
-
-	<!-- 3D Canvas -->
-	<div id="canvas-container"></div>
-
-	<!-- Overlay Intro -->
-	<div id="overlay">
-		<img src="avatar.jpg" alt="Avatar">
-		<h1>Phillip A. O. Gavino</h1>
-		<p>
-			I recently graduated with a Master’s in Mechanical Engineering from UT Austin, specializing in
-			Manufacturing & Design with a sub-focus in Dynamic Systems & Controls. My experience spans
-			mechatronics, robotics, and computational modeling — blending mechanical design, electronics, and
-			software to tackle complex engineering challenges.
-		</p>
-		<p>
-			I also hold a Computer Science minor, which I’ve applied across robotics and design projects,
-			creating a strong foundation in both hardware and software.
-		</p>
-		<a class="btn-custom" href="portfolio.html">Explore My Projects</a>
-	</div>
-
-	<!-- Three.js main -->
-	<script type="module" src="main.js"></script>
-	<!-- jQuery must come first -->
-	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-	<!-- Then Bootstrap's JS -->
-	<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
-
-
+<body class="overview">
+<nav class="mast" aria-label="Main">
+ <a class="brand" href="index.html" aria-label="Phillip Gavino home">PG<span>.</span></a>
+ <a href="index.html" aria-current="page">Home</a><a href="portfolio.html">Projects</a><a href="events.html">Events</a>
+ <a class="contact" href="https://www.linkedin.com/in/phillip-gavino/">LinkedIn <i aria-hidden="true" class="arrow"></i></a>
+</nav>
+<main>
+<section class="hero">
+ <div>
+  <small>Mechanical Engineer</small>
+  <h1>Phillip Gavino<span>.</span></h1>
+  <p>I design and build robotic systems, from the mechanisms that move them to the software that controls them.</p>
+  <div class="actions"><a class="primary" href="portfolio.html">View projects <i aria-hidden="true" class="arrow"></i></a><a href="https://github.com/phillipgavino">GitHub <i aria-hidden="true" class="arrow"></i></a></div>
+ </div>
+ <a class="drawing" href="pmd.html">
+  <img src="thumbs/cad.webp" alt="CAD assembly of the lathe and motor">
+  <b>Fig. 01</b> Precision tabletop lathe <i aria-hidden="true" class="arrow"></i>
+ </a>
+</section>
+<section>
+ <div class="heading"><h2>Selected projects</h2><a href="portfolio.html">All projects →</a></div>
+ <div class="grid"><a class="project" href="sp.html">
+ <img src="thumbs/sp.webp" alt="">
+ <small>Robotics</small>
+ <h3>6-DOF Stewart Platform <i aria-hidden="true" class="arrow"></i></h3>
+ <p>Camera feedback and encoder readings guide a six-axis platform through planned trajectories.</p>
+</a><a class="project" href="bbr.html">
+ <img src="thumbs/bbr.webp" alt="">
+ <small>Automation</small>
+ <h3>Block Placement Robot <i aria-hidden="true" class="arrow"></i></h3>
+ <p>A modified 3D printer assembles blocks layer by layer from an STL model.</p>
+</a><a class="project" href="pmd.html">
+ <img src="thumbs/pmd.webp" alt="">
+ <small>Machine design</small>
+ <h3>Precision Tabletop Lathe <i aria-hidden="true" class="arrow"></i></h3>
+ <p>Tolerance analysis and finite element modeling guided the design of a compact lathe for micron-scale machining.</p>
+</a></div>
+</section>
+<section class="bio">
+ <img loading="lazy" src="thumbs/avatar.webp" alt="Phillip Gavino">
+ <div><h2>About me</h2>
+ <p>I earned my master’s in mechanical engineering at UT Austin, specializing in manufacturing and design with a secondary focus on dynamic systems and controls. My computer science minor helps me connect mechanical design with embedded software and computational modeling.</p>
+ <a href="https://www.linkedin.com/in/phillip-gavino/">Connect on LinkedIn <i aria-hidden="true" class="arrow"></i></a></div>
+</section></main>
+<footer>Phillip A. O. Gavino <a href="https://github.com/phillipgavino">GitHub <i aria-hidden="true" class="arrow"></i></a> <a href="https://www.linkedin.com/in/phillip-gavino/">LinkedIn <i aria-hidden="true" class="arrow"></i></a></footer>
 </body>
-
 </html>
