@@ -1,4 +1,4 @@
-:root {--ink:#202125;--accent:#60646b;--line:#d3d4d7;--paper:#f4f5f6}
+:root {--ink:#0b2346;--accent:#284f80;--line:#dce2eb;--paper:#fff}
 body.overview, body:has(.mast) {background:var(--paper);color:var(--ink);font:16px/1.55 Arial,sans-serif;margin:0;padding:0}
 .overview,.main-container:has(.mast) {width:90%;max-width:1180px;margin-inline:auto!important;padding:0}
 .overview a,.mast a {text-decoration:none;color:inherit;font-weight:600}
@@ -11,17 +11,17 @@ body.overview, body:has(.mast) {background:var(--paper);color:var(--ink);font:16
 .overview h1 {font-size:clamp(46px,6.25vw,83px);margin:56px 0}
 .overview h2 {font-size:clamp(26px,3vw,40px)}
 .overview h3 {font-size:24px;letter-spacing:-.035em;margin-top:10px}
-.overview p {font-weight:400;color:#52565d;margin:14px 0}
+.overview p {font-weight:400;color:#495769;margin:14px 0}
 .hero {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;padding:56px 0;border-bottom:1px solid var(--line)}
 .hero h1 {margin:16px 0 20px}
 .hero p,.bio p {font-size:19px;max-width:490px}
 .overview small,.drawing {font: bold 13px monospace;letter-spacing:.08em;text-transform:uppercase}
 .overview small,.drawing b {color:var(--accent)}
-.hero small:before {content:"";display:inline-block;background:#696d75;width:24px;height:2px;vertical-align:middle;margin-right:10px}
+.hero small:before {content:"";display:inline-block;background:#284f80;width:24px;height:2px;vertical-align:middle;margin-right:10px}
 .actions {margin-top:32px}
 .actions .primary {background:var(--ink);color:white;padding:14px 23px}
 .actions .primary:hover {background:var(--accent);color:white}
-.drawing {display:block;text-align:center;background:linear-gradient(#5551 1px,transparent 1px),linear-gradient(90deg,#5551 1px,transparent 1px);background-size:32px 32px;padding:14px 0;font-size:12px}
+.drawing {display:block;text-align:center;background:linear-gradient(#2149780d 1px,transparent 1px),linear-gradient(90deg,#2149780d 1px,transparent 1px);background-size:32px 32px;padding:14px 0;font-size:12px}
 .drawing img {display:block;width:95%;margin:0 auto 16px;clip-path:polygon(1% 68%,35% 38%,31% 34%,39% 27%,43% 29%,42% 22%,46% 18%,46% 11%,51% 6%,54% 9%,61% 4%,66% 6%,71% 15%,72% 21%,70% 27%,98% 49%,98% 53%,92% 58%,97% 64%,60% 100%,38% 100%)}
 .drawing b {margin-right:10px}
 .heading {justify-content:space-between;margin:46px 0 28px}
@@ -50,7 +50,12 @@ footer a:first-child {margin-left:auto}
  footer {font-size:12px;gap:10px}
 }
 .mast [aria-current] {text-decoration:underline;text-underline-offset:7px}
-.main-container a:not(.mast a) {color:#444952;text-decoration:underline}
+.main-container a:not(.mast a) {color:#163f74;text-decoration:underline}
 .arrow {display:inline-block;width:.58em;height:.58em;position:relative;border-top:1.6px solid;border-right:1.6px solid;vertical-align:.08em}
 .arrow:before {content:"";position:absolute;right:0;top:-1px;width:145%;height:1.6px;background:currentColor;transform-origin:right;transform:rotate(-45deg)}
 .project:hover h3 {text-decoration:underline;text-underline-offset:4px}
+.mast {background:var(--ink);color:white;box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax);border:0}
+.mast a:hover,.mast [aria-current],.brand span {color:#bed8fa}
+.mast a:focus-visible {outline:2px solid white;outline-offset:3px}
+.drawing {background-color:#f4f7fb;border-radius:12px}
+.main-container :is(h1,h2,h3,h4,h5) {color:var(--ink)}
