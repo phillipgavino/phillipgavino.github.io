@@ -3,7 +3,9 @@ const $=s=>document.querySelector(s),canvas=$('canvas'),V=(...a)=>new T.Vector3(
 const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,1,3000)
 camera.up.copy(Z)
 const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
-renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+const compact=document.documentElement.classList.contains('compact')
+let ratio=Math.min(devicePixelRatio,compact?1.35:1.75)
+renderer.setPixelRatio(ratio)
 const metal=(color,m=.4,r=.32)=>new T.MeshStandardMaterial({color,metalness:m,roughness:r})
 const silver=metal(0xc4cdd7),chrome=metal(0xe3e9f0,.83,.18),dark=metal(0x272e38),black=metal(0x10141b),orange=metal(0xff5c0b,.15),grey=metal(0x75808b)
 const env=document.createElement('canvas');env.width=512;env.height=256
@@ -13,7 +15,7 @@ const map=new T.CanvasTexture(env);map.mapping=T.EquirectangularReflectionMappin
 scene.add(new T.HemisphereLight(0xffffff,0x9ba6bb,1.45))
 for(const [x,y,z,i] of [[300,-400,650,2.1],[-200,300,240,1.6]]){let light=new T.DirectionalLight(0xffffff,i);light.position.set(x,y,z);scene.add(light)}
 function mesh(parent,g,m,x=0,y=0,z=0){let o=new T.Mesh(g,m);parent.add(o);o.position.set(x,y,z);return o}
-function cyl(p,m,r,h,z,x=0,y=0,n=48){let g=new T.CylinderGeometry(r,r,h,n);g.rotateX(pi/2);return mesh(p,g,m,x,y,z)}
+function cyl(p,m,r,h,z,x=0,y=0,n=28){let g=new T.CylinderGeometry(r,r,h,n);g.rotateX(pi/2);return mesh(p,g,m,x,y,z)}
 function group(p){let g=new T.Group;p.add(g);return g}
 const base=group(scene),top=group(scene)
 import {solve,B,P} from './solver.js'
@@ -26,7 +28,7 @@ function plate(p,r,sign,anchors){
  hole(x,y,4)
  if(i%2===0){cyl(p,dark,6,3,-sign*10,x,y);cyl(p,black,3,1,-sign*12,x,y,6)}
  }
- let g=new T.ExtrudeGeometry(s,{depth:18,bevelThickness:1,bevelSize:1,bevelSegments:2,curveSegments:18})
+ let g=new T.ExtrudeGeometry(s,{depth:18,bevelThickness:1,bevelSize:1,bevelSegments:2,curveSegments:12})
  mesh(p,g,silver,0,0,-9)
  for(let [x,y] of anchors){
  for(let [m,rr,z,h] of [[dark,24,13,7],[grey,20,20,8],[silver,15,48,48],[dark,17,71,9],[orange,17,77,4],[grey,14,84,10]]){
@@ -73,7 +75,7 @@ function render(){
  renderer.render(scene,camera)
 }
 function update(){
- sliders.forEach((s,i)=>{
+ if(!compact)sliders.forEach((s,i)=>{
  let v=pose[i],p=50+50*v/ranges[i];s.value=v;s.style.setProperty('--a',Math.min(50,p)+'%');s.style.setProperty('--b',Math.max(50,p)+'%')
  out[i].textContent=Number(v.toFixed(1))+(i<3?' mm':'°')
  })
@@ -84,27 +86,50 @@ function update(){
  const {g,rod,nut}=legs[i]
  g.quaternion.setFromUnitVectors(Z,V(...tip).sub(g.position).normalize())
  rod.scale.z=length-258;rod.position.z=(length+258)/2;nut.position.z=length-27
+ if(compact)return
  read[i].textContent=length.toFixed(2);read[i].style.color=exceeded?'#c63e11':''
  })
- $('.mono').innerHTML=solution.some(l=>l.exceeded)?'<i>● LIMIT EXCEEDED</i>':'<span class=dot></span> LIVE MODEL'
+ const warning=solution.some(l=>l.exceeded)
+ if(warning!==lastWarning) $('.mono').innerHTML=warning?'<i>● LIMIT EXCEEDED</i>':'<span class=dot></span> LIVE MODEL'
+ lastWarning=warning
  render()
 }
+let lastWarning=false
 function mode(on){cancelAnimationFrame(frame);playing=on;$('#play').innerHTML=on?'Ⅱ &nbsp; Pause demo':'<svg viewBox="0 0 24 24" style="fill:currentColor"><path d="M6 4v16l13-8Z"/></svg>Play demo'}
+let visible=true,previous=0,samples=0
+function syncAnimation(){
+ cancelAnimationFrame(frame)
+ previous=0;samples=0
+ if(playing&&visible&&!document.hidden){
+  start=performance.now()-elapsed
+  frame=requestAnimationFrame(animate)
+ }
+}
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncAnimation()}).observe(canvas)
+document.addEventListener('visibilitychange',syncAnimation)
 function animate(now){
- if(!playing)return
+ if(!playing||!visible||document.hidden)return
+ if(!samples)previous=now
+ if(++samples===31){
+  if(now-previous>780&&ratio>1){
+   ratio=Math.max(1,ratio-.25)
+   renderer.setPixelRatio(ratio)
+  }
+  samples=0
+ }
  elapsed=now-start;let t=elapsed/1000
  pose=[29*Math.sin(t),25*Math.cos(t),7*Math.sin(1.4*t),6*Math.sin(t),6*Math.cos(t),9*Math.sin(.7*t)].map(v=>v*Math.min(1,t))
  update();frame=requestAnimationFrame(animate)
 }
 mode(false)
-$('#play').onclick=()=>{mode(!playing);if(playing){start=performance.now()-elapsed;frame=requestAnimationFrame(animate)}}
+$('#play').onclick=()=>{mode(!playing);syncAnimation()}
 sliders.forEach((s,i)=>s.oninput=()=>{mode(false);elapsed=0;pose[i]=+s.value;update()})
 $('#reset').onclick=()=>{mode(false);elapsed=0;pose=defaults.slice();update()}
 $('#home').onclick=()=>{az=-1.28;el=.42;zoom=1;render()}
 function scale(f){zoom=Math.max(.55,Math.min(2.5,zoom*f));render()}
 $('#plus').onclick=()=>scale(1.15);$('#minus').onclick=()=>scale(1/1.15)
-let last
+let last,orbitFrame
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY]}
-canvas.onpointermove=e=>{if(!canvas.hasPointerCapture(e.pointerId))return;az-=(e.clientX-last[0])*.008;el=Math.min(1.54,Math.max(-1.45,el+(e.clientY-last[1])*.008));last=[e.clientX,e.clientY];render()}
+canvas.onpointermove=e=>{if(!canvas.hasPointerCapture(e.pointerId))return;az-=(e.clientX-last[0])*.008;el=Math.min(1.54,Math.max(-1.45,el+(e.clientY-last[1])*.008));last=[e.clientX,e.clientY];if(!orbitFrame)orbitFrame=requestAnimationFrame(()=>{orbitFrame=0;render()})}
 new ResizeObserver(()=>{renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);render()}).observe(canvas)
 update()
